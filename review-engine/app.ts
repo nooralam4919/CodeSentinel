@@ -40,6 +40,14 @@ app.use("/llmcall", llmcallingForHumanMessage);
 import multiAgentRouter from "./Router/MultiAgent.Router.js"
 app.use("/multiagent", multiAgentRouter);
 
+// Global error handler — catches any unhandled error from controllers
+app.use((err: any, _req: any, res: any, _next: any) => {
+    console.error("[ReviewEngine] Unhandled error:", err?.message ?? err);
+    res.status(err?.status ?? 500).json({
+        message: err?.message ?? "Internal server error",
+    });
+});
+
 
 
 
